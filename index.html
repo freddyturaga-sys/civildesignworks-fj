@@ -110,14 +110,16 @@ a{color:inherit}
 
 <style>
 .deliv{background:var(--bg)}
-.deliv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-.dl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.deliv .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start}
+.deliv .wrap>div{max-width:760px}
+.dl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);row-gap:0}
+.dl li:nth-child(2){border-top:1px solid var(--line)}
 .dl li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .dl li:first-child{border-top:1px solid var(--line)}
 .dl li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border:2px solid var(--coral);transform:rotate(45deg)}
 .dl b{display:block}
 .dl span{color:var(--mute);font-size:15px}
-@media(max-width:760px){.deliv .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}.dl li:nth-child(2){border-top:0}}
 </style>
 <style>
 .about{background:var(--paper)}
@@ -161,6 +163,18 @@ a{color:inherit}
       <li><div><b>Drainage layout and calculations</b><span>Catchments, flows, pipes, culverts and open drains</span></div></li>
       <li><div><b>Subdivision layout</b><span>Lot layout, road reserves and services corridors</span></div></li>
       <li><div><b>Model and CAD files</b><span>12d Model data and DWG files for setout and coordination</span></div></li>
+      <li><div><b>Grading and bulk earthworks plans</b><span>Finished surface contours, lot pads, building platforms and retaining walls</span></div></li>
+      <li><div><b>Intersection and junction details</b><span>Kerb returns, turning paths, sight distance checks and pavement joins</span></div></li>
+      <li><div><b>Pavement and kerb details</b><span>Pavement build-ups, kerb and channel types, crossovers and footpaths</span></div></li>
+      <li><div><b>Stormwater long sections and schedules</b><span>Pipe grades, invert levels, hydraulic grade lines and pit/pipe schedules</span></div></li>
+      <li><div><b>Drainage structure details</b><span>Pits, headwalls, culverts, outlets and scour protection</span></div></li>
+      <li><div><b>Water and sewer reticulation</b><span>Mains, valves, hydrants, manholes and long sections to WSA 02 and WSA 03</span></div></li>
+      <li><div><b>Services coordination plans</b><span>Existing and proposed utilities with crossings and clearances checked</span></div></li>
+      <li><div><b>Signage and linemarking plans</b><span>Regulatory signs, pavement markings and traffic management layout</span></div></li>
+      <li><div><b>Erosion and sediment control plans</b><span>Silt fences, sediment basins, stabilised access and staging notes</span></div></li>
+      <li><div><b>Setout plans and tables</b><span>Coordinates, levels and offsets for centrelines, kerbs, pits and lots</span></div></li>
+      <li><div><b>General notes and standard details</b><span>Drawing legend, construction notes and typical details sheets</span></div></li>
+      <li><div><b>Design report and drawing register</b><span>Design basis, calculations summary and issued drawing list with revisions</span></div></li>
     </ul>
   </div>
 </section>
