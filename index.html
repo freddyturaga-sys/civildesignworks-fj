@@ -53,7 +53,7 @@ a{color:inherit}
       Civil Design Works
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#services">Services</a><a href="#about">About</a><a href="#toolkits">Toolkits</a><a href="#order-12d">Order 12d</a><a href="#book">Book</a><a href="#process">How we work</a><a href="#areas">Areas</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#toolkits">Toolkits</a><a href="#order-12d">Order 12d</a><a href="#book">Book</a><a href="#process">How we work</a><a href="#areas">Areas</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn hot" href="#contact">Get a quote</a>
   </div>
@@ -105,6 +105,66 @@ a{color:inherit}
     <h2>What we design</h2>
     <p class="lede">From a single access road to a full subdivision layout, we take your survey data and produce a complete, buildable design package.</p>
     <div class="svc" id="svcList"></div>
+  </div>
+</section>
+
+<style>
+.pj{background:var(--paper)}
+.pjg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px);margin-top:32px}
+.pjc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.ss{background:#0e1f38}
+.ssv{aspect-ratio:16/9;overflow:hidden}.ssv img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.ssc{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0e1f38;color:#fff;flex-wrap:wrap}
+.ssb{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;font:600 18px/1 Barlow,sans-serif;cursor:pointer;padding:0 12px}
+.ssb:hover{background:rgba(255,255,255,.18)}.ssp{background:var(--coral);color:#0e1f38;border-color:var(--coral)}
+.ssn{font-size:14px;color:#d6e0ee;margin-right:auto;padding-left:4px}.ssm{font-size:14px}
+.pjc .bd{padding:18px 20px 22px}
+.pjc .tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.pjc p{color:var(--mute);margin-top:8px;font-size:15px}
+.pjn{margin-top:18px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.pjg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pj" id="projects">
+  <div class="wrap">
+    <h2>Project showcase</h2>
+    <p class="lede">A look through complete drawing packages we have produced, from a family home to a full subdivision. Press play to flip through every sheet, or step through at your own pace.</p>
+    <div class="pjg">
+      <article class="pjc">
+        <div class="ss" data-pre="res" data-n="39" aria-roledescription="slideshow" aria-label="Residential design slideshow">
+          <div class="ssv"><img src="showcase/res-00.webp" alt="Residential design – slide 1 of 39" width="1600" height="900" loading="lazy"></div>
+          <div class="ssc">
+            <button type="button" class="ssb" data-a="prev" aria-label="Previous slide">&#8249;</button>
+            <button type="button" class="ssb ssp" data-a="play" aria-label="Play slideshow">&#9654;</button>
+            <button type="button" class="ssb" data-a="next" aria-label="Next slide">&#8250;</button>
+            <span class="ssn">1 / 39</span>
+            <button type="button" class="ssb ssm" data-a="music" aria-pressed="false" aria-label="Background music">&#9835; Music off</button>
+          </div>
+        </div>
+        <div class="bd">
+          <span class="tag">Residential design</span>
+          <h3>7-bedroom family residence</h3>
+          <p>37 sheets: concept renders, floor plan, elevations, sections, kitchen and bathroom details, electrical, hydraulic, foundations and roof trusses.</p>
+        </div>
+      </article>
+      <article class="pjc">
+        <div class="ss" data-pre="sub" data-n="59" aria-roledescription="slideshow" aria-label="Subdivision engineering slideshow">
+          <div class="ssv"><img src="showcase/sub-00.webp" alt="Subdivision engineering – slide 1 of 59" width="1600" height="900" loading="lazy"></div>
+          <div class="ssc">
+            <button type="button" class="ssb" data-a="prev" aria-label="Previous slide">&#8249;</button>
+            <button type="button" class="ssb ssp" data-a="play" aria-label="Play slideshow">&#9654;</button>
+            <button type="button" class="ssb" data-a="next" aria-label="Next slide">&#8250;</button>
+            <span class="ssn">1 / 59</span>
+            <button type="button" class="ssb ssm" data-a="music" aria-pressed="false" aria-label="Background music">&#9835; Music off</button>
+          </div>
+        </div>
+        <div class="bd">
+          <span class="tag">Subdivision engineering</span>
+          <h3>40-lot residential subdivision</h3>
+          <p>45 construction sheets plus design calculations: earthworks, roads, sewer, water supply and stormwater, with lot setout and sewer and water reticulation calcs.</p>
+        </div>
+      </article>
+    </div>
+    <p class="pjn">Client and project details have been hidden to protect client privacy.</p>
   </div>
 </section>
 
@@ -618,6 +678,22 @@ document.getElementById('copyEnq').addEventListener('click',()=>{if(ok())copy(`T
 document.getElementById('copyTel').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('+679 731 6349');b.textContent='Copied'}catch(x){b.textContent='Select number above'}});
 document.getElementById('copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);document.getElementById('copyMail').textContent='Copied'}catch(e){document.getElementById('copyMail').textContent='Select email above'}});
 }
+</script>
+<script>
+(()=>{const music=new Audio('showcase/showcase-music.mp3');music.loop=true;music.volume=.5;let musicOn=false;
+const players=[...document.querySelectorAll('.ss')];
+function setMusic(on){musicOn=on;if(on){music.play().catch(()=>{})}else music.pause();
+ players.forEach(p=>{const b=p.querySelector('.ssm');b.setAttribute('aria-pressed',on);b.innerHTML='&#9835; Music '+(on?'on':'off')})}
+players.forEach(p=>{const pre=p.dataset.pre,n=+p.dataset.n,img=p.querySelector('img'),num=p.querySelector('.ssn'),pb=p.querySelector('.ssp');let i=0,t=null;
+ const src=k=>'showcase/'+pre+'-'+String(k).padStart(2,'0')+'.webp';
+ function show(k){i=(k+n)%n;img.style.opacity=.15;const pic=new Image();pic.onload=()=>{img.src=pic.src;img.alt=img.alt.replace(/slide \d+/,'slide '+(i+1));img.style.opacity=1};pic.src=src(i);num.textContent=(i+1)+' / '+n;new Image().src=src((i+1)%n)}
+ function stop(){clearInterval(t);t=null;pb.innerHTML='&#9654;';pb.setAttribute('aria-label','Play slideshow')}
+ function play(){players.forEach(q=>{if(q!==p&&q._stop)q._stop()});t=setInterval(()=>show(i+1),3000);pb.innerHTML='&#10074;&#10074;';pb.setAttribute('aria-label','Pause slideshow');show(i+1)}
+ p._stop=stop;
+ p.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  if(a==='prev'){stop();show(i-1)}if(a==='next'){stop();show(i+1)}if(a==='play'){t?stop():play()}if(a==='music')setMusic(!musicOn)});
+ p.tabIndex=0;p.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){stop();show(i-1)}if(e.key==='ArrowRight'){stop();show(i+1)}});
+});})();
 </script>
 </body>
 </html>
